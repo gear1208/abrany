@@ -1,37 +1,14 @@
 "use client";
 
-import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import { IMG } from "@/lib/assets";
 import { FOOTER, HERO } from "@/lib/content";
-import { EASE, maskWord, stagger } from "@/lib/motion";
+import { maskWord, stagger } from "@/lib/motion";
 import { Magnetic, RollLabel } from "./effects";
 import { Caret } from "./glyphs";
 import { RevealGroup, Reveal } from "./reveal";
 
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-type State = "idle" | "invalid" | "sent";
-
-const NOTES: Record<State, string> = {
-  idle: "Un correo al mes con novedades de seguridad social y pensiones.",
-  invalid: "Esa dirección de correo no parece válida.",
-  sent: "Gracias por su interés. Pronto nos pondremos en contacto.",
-};
-
 export function SiteFooter() {
-  const [email, setEmail] = useState("");
-  const [state, setState] = useState<State>("idle");
-
-  const submit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!EMAIL.test(email.trim())) {
-      setState("invalid");
-      return;
-    }
-    setState("sent");
-    setEmail("");
-  };
-
   return (
     <footer id="contact" className="relative scroll-mt-20 border-t border-ink/10">
       <div className="mx-auto w-full max-w-[1440px] px-6 md:px-10">
@@ -58,7 +35,7 @@ export function SiteFooter() {
             </motion.div>
             <Magnetic strength={0.3}>
               <a
-                href="#pricing"
+                href="#contact-form"
                 className="group flex items-center gap-5 rounded-full bg-ink py-4 pl-7 pr-5 font-sans text-sm font-semibold text-sky transition-opacity hover:opacity-85"
               >
                 Solicitar diagnóstico pensional
@@ -75,53 +52,16 @@ export function SiteFooter() {
               <img src={IMG.logoMark} alt="" className="h-8 w-8 object-contain" />
               <span className="font-wide text-[10px] uppercase leading-[1.2] tracking-[-0.06em] text-ink">Gestión Pensional<br />Empresarial</span>
             </div>
-            <form onSubmit={submit} noValidate className="flex w-full max-w-md flex-col gap-3">
-              <label htmlFor="newsletter-email" className="font-sans text-xs uppercase tracking-[0.18em] text-ink/50">
-                Novedades pensionales
-              </label>
-              <div
-                className={`flex items-center gap-3 rounded-full border bg-white/45 py-2 pl-6 pr-2 transition-colors ${
-                  state === "invalid" ? "border-ink/60" : "border-transparent"
-                }`}
-              >
-                <input
-                  id="newsletter-email"
-                  type="email"
-                  inputMode="email"
-                  autoComplete="email"
-                  placeholder="correo@dominio.com"
-                  value={email}
-                  onChange={(e) => {
-                    setEmail(e.target.value);
-                    setState("idle");
-                  }}
-                  aria-invalid={state === "invalid"}
-                  aria-describedby="newsletter-note"
-                  className="min-w-0 flex-1 bg-transparent font-sans text-sm text-ink outline-none placeholder:text-ink/40"
-                />
-                <button
-                  type="submit"
-                  aria-label="Suscribirse"
-                  className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-ink text-sky"
-                >
-                  <Caret className="h-4 w-4" />
-                </button>
-              </div>
-              <AnimatePresence mode="wait">
-                <motion.p
-                  key={NOTES[state]}
-                  id="newsletter-note"
-                  role={state === "invalid" ? "alert" : "status"}
-                  initial={{ opacity: 0, y: -4 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.25, ease: EASE }}
-                  className="font-sans text-xs leading-relaxed text-ink/60"
-                >
-                  {NOTES[state]}
-                </motion.p>
-              </AnimatePresence>
-            </form>
+            <p className="max-w-xs font-sans text-sm leading-relaxed text-ink/70">
+              Asesoría integral en seguridad social y sistema pensional colombiano.
+            </p>
+            <a
+              href="#contact-form"
+              className="group inline-flex w-fit items-center gap-3 font-sans text-sm font-semibold text-ink"
+            >
+              <RollLabel>Déjenos sus datos</RollLabel>
+              <Caret className="h-4 w-4 transition-transform duration-500 ease-out group-hover:translate-x-1" />
+            </a>
           </Reveal>
 
           {FOOTER.columns.map((col) => (
@@ -144,7 +84,7 @@ export function SiteFooter() {
           <p className="max-w-[60ch] font-sans text-xs leading-relaxed text-ink/45">
             La información de este sitio es de carácter general y no constituye asesoría legal ni garantiza resultados. Cada caso se estudia con base en sus antecedentes, documentos disponibles y normativa aplicable.
           </p>
-          <p className="font-sans text-xs text-ink/45">© {new Date().getFullYear()} Abrany. Todos los derechos reservados.</p>
+          <p className="font-sans text-xs text-ink/45">© {new Date().getFullYear()} Gestión Pensional Empresarial. Todos los derechos reservados.</p>
         </div>
       </div>
     </footer>

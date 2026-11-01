@@ -40,7 +40,7 @@ export function StickyHeader({ active }: { active: string }) {
             <a href="#home" aria-label="Gestión Pensional Empresarial — inicio" className="flex items-center gap-1.5">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={IMG.logoMark} alt="" className="h-8 w-8 object-contain" />
-              <span className="font-wide text-[10px] uppercase leading-[1.2] tracking-[-0.06em] text-ink">Gestión Pensional<br />Empresarial</span>
+              <span className="font-wide text-[11px] uppercase leading-[1.2] tracking-[-0.05em] text-ink [-webkit-text-stroke:0.3px_currentColor] md:text-[10px] md:tracking-[-0.06em] md:[-webkit-text-stroke:0]">Gestión Pensional<br />Empresarial</span>
             </a>
             <nav aria-label="Secciones" className="hidden items-center gap-10 md:flex">
               {NAV.map((item) => (

@@ -84,6 +84,9 @@ function HeroHeader({ active }: { active: string }) {
   );
 }
 
+/* Posición vertical del logo móvil: su centro coincide con el de "Contáctenos" y el menú. */
+const LOGO_TOP_MOBILE = 25.5;
+
 function HeroHeaderMobile() {
   return (
     <div className="pointer-events-none absolute inset-0">
@@ -92,15 +95,17 @@ function HeroHeaderMobile() {
         href="#home"
         aria-label="Gestión Pensional Empresarial — inicio"
         className="pointer-events-auto absolute flex items-center"
-        style={{ left: u(20), top: u(41.43), gap: u(8) }}
+        style={{ left: u(20), top: u(LOGO_TOP_MOBILE), gap: u(9) }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={IMG.logoMark} alt="" className="block object-contain" style={{ width: u(64.388), height: u(65.022) }} />
         <span
           className="font-wide uppercase text-ink"
-          style={{ fontSize: u(10), lineHeight: 1.2, letterSpacing: "-0.06em" }}
+          style={{ fontSize: u(13), lineHeight: 1.18, letterSpacing: "-0.05em", WebkitTextStroke: "0.3px currentColor" }}
         >
-          Gestión Pensional
+          Gestión
+          <br />
+          Pensional
           <br />
           Empresarial
         </span>

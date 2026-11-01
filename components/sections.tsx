@@ -6,6 +6,7 @@ import { FAQS, METHOD, METRICS, PLANS, TRAINERS } from "@/lib/content";
 import { SERVICES, SERVICES_SECTION } from "@/lib/services";
 import { EASE, wipe } from "@/lib/motion";
 import { Counter, Drift, Magnetic, Spotlight } from "./effects";
+import { ContactForm } from "./contact-form";
 import { Caret } from "./glyphs";
 import {
   Container,
@@ -304,7 +305,8 @@ export function SectionPricing() {
                 </ul>
                 <Magnetic strength={0.22} className="block">
                   <a
-                    href="#contact"
+                    href="#contact-form"
+                    onClick={() => window.dispatchEvent(new CustomEvent("gpe:interest", { detail: plan.name }))}
                     className={`group flex items-center justify-between gap-4 rounded-full px-6 py-4 font-sans text-sm font-semibold transition-opacity hover:opacity-85 ${
                       plan.featured ? "bg-sky text-ink" : "bg-ink text-sky"
                     }`}
@@ -317,6 +319,8 @@ export function SectionPricing() {
             ))}
           </ul>
         </RevealGroup>
+
+        <ContactForm />
       </Container>
     </Shell>
   );

@@ -26,7 +26,7 @@ const michroma = Michroma({
 });
 
 export const metadata: Metadata = {
-  title: "Abrany — Gestión Pensional Empresarial (GPE)",
+  title: "Gestión Pensional Empresarial (GPE) — Asesoría en seguridad social y pensiones",
   description:
     "Asesoría integral en seguridad social y sistema pensional colombiano: historia laboral, reconocimiento pensional, deuda presunta y auditoría preventiva para empresas.",
 };
