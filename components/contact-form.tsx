@@ -14,6 +14,17 @@ type Fields = "name" | "email" | "phone" | "interest" | "consent";
 
 const REF_KEY = "gpe_ref";
 
+/* Correo al que pueden escribir directamente. Cuando exista el correo con
+   dominio propio, se cambia aquí y se actualiza en todo el sitio. */
+const CONTACT_EMAIL = "contactenos.gpe@gmail.com";
+
+/* Números de contacto (llamada o WhatsApp): "label" es lo que se ve y "tel" el número
+   completo con el indicativo de Colombia (+57). */
+const CONTACT_PHONES = [
+  { label: "320 394 3428", tel: "+573203943428" },
+  { label: "313 373 7394", tel: "+573133737394" },
+] as const;
+
 /* Código de la empresa que llegó desde el QR (…/?e=EMP001). Se guarda para
    saber qué empresa dejó sus datos, aunque navegue por la página. */
 function readRef(): string {
@@ -122,9 +133,40 @@ export function ContactForm() {
               </li>
             ),
           )}
+          <li className="flex items-start gap-4">
+            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-ink/10 text-xs text-ink">
+              04
+            </span>
+            <span className="leading-relaxed">
+              Escríbanos a{" "}
+              <a
+                href={`mailto:${CONTACT_EMAIL}`}
+                className="font-semibold text-ink underline underline-offset-4 transition-opacity hover:opacity-75"
+              >
+                {CONTACT_EMAIL}
+              </a>{" "}
+              o contáctenos por llamada o WhatsApp al{" "}
+              {CONTACT_PHONES.map((ph, i) => (
+                <span key={ph.tel}>
+                  {i > 0 && " o "}
+                  <a
+                    href={`https://wa.me/${ph.tel.replace("+", "")}?text=${encodeURIComponent("Hola, quisiera información sobre sus servicios.")}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`WhatsApp ${ph.label}`}
+                    className="whitespace-nowrap font-semibold text-ink underline underline-offset-4 transition-opacity hover:opacity-75"
+                  >
+                    {ph.label}
+                  </a>
+                </span>
+              ))}
+              .
+            </span>
+          </li>
         </ol>
       </div>
 
+      <div className="flex flex-col gap-8">
       <AnimatePresence mode="wait" initial={false}>
         {status === "sent" ? (
           <motion.div
@@ -248,6 +290,17 @@ export function ContactForm() {
           </motion.form>
         )}
       </AnimatePresence>
+
+      <p className="border-t border-ink/15 pt-6 font-sans text-sm leading-relaxed text-ink/75">
+        O puede escribirnos directamente a{" "}
+        <a
+          href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Consulta desde el sitio web")}`}
+          className="font-semibold text-ink underline underline-offset-4 transition-opacity hover:opacity-75"
+        >
+          {CONTACT_EMAIL}
+        </a>
+      </p>
+      </div>
     </div>
   );
 }
