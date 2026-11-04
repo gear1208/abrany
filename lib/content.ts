@@ -25,7 +25,7 @@ export const HERO = {
     label: "Visión integral de la información",
   },
   dataPoints: {
-    value: "04",
+    value: "06",
     label: "Líneas de servicio",
   },
   avgScore: {
@@ -111,7 +111,7 @@ export const METHOD = [
 ] as const;
 
 export const METRICS = [
-  { value: 5, suffix: "", label: "Líneas de servicio" },
+  { value: 6, suffix: "", label: "Líneas de servicio" },
   { value: 3, suffix: "", label: "Etapas metodológicas" },
   { value: 1, suffix: "", label: "Enfoque integral" },
   { value: 360, suffix: "°", label: "Visión de la información" },
@@ -219,10 +219,12 @@ export const FOOTER = {
     {
       title: "Servicios",
       links: [
-        "Diagnóstico pensional",
-        "Depuración de información",
-        "Gestión documental",
-        "Proyección de acciones",
+        "Reconocimiento pensional",
+        "Revisión de la prestación",
+        "Historia laboral",
+        "Pérdida de capacidad laboral",
+        "Deuda presunta",
+        "Auditoría para empresas",
       ],
     },
     {
