@@ -284,12 +284,14 @@ export function SectionPricing() {
                   plan.featured ? "bg-ink text-sky" : "glass text-ink"
                 }`}
               >
-                {plan.featured && (
-                  <span className="absolute right-8 top-8 rounded-full bg-sky/20 px-3 py-1 font-sans text-[0.65rem] uppercase tracking-[0.16em]">
-                    Más completo
-                  </span>
-                )}
                 <div className="flex flex-col gap-3">
+                  {/* La etiqueta va encima del título (no flotando en la esquina)
+                      para que nunca se monte sobre él en pantallas angostas. */}
+                  {plan.featured && (
+                    <span className="w-fit rounded-full bg-sky/20 px-3 py-1 font-sans text-[0.65rem] uppercase tracking-[0.16em]">
+                      Más completo
+                    </span>
+                  )}
                   <h3 className="font-display text-2xl font-semibold uppercase leading-tight tracking-[-0.03em]">
                     {plan.name}
                   </h3>
