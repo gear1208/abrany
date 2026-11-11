@@ -13,6 +13,7 @@ import {
   SectionTrainers,
 } from "@/components/sections";
 import { SmoothScroll } from "@/components/smooth-scroll";
+import { VisitTracker } from "@/components/visit-tracker";
 import { useActiveSection } from "@/lib/use-active-section";
 
 const SECTION_IDS = ["home", "courses", "trainers", "pricing"] as const;
@@ -41,6 +42,7 @@ export default function Page() {
   return (
     <MenuProvider>
       <SmoothScroll />
+      <VisitTracker />
       <ScrollProgress />
       <StickyHeader active={active} />
       <MenuOverlay />
