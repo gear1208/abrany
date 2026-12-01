@@ -26,7 +26,7 @@ export const IMG = {
   gaugeTrack: asset("/img/gauge-a.png"),
   gaugeFill: asset("/img/gauge-b.png"),
   brainBadge: asset("/img/brain-badge.png"),
-  logoMark: asset("/img/logo-mark.png"),
+  logoMark: "/img/logo-mark.png"),
 };
 
 export const AVATARS = [1, 2, 3, 4, 5].map((n) => asset(`/img/avatar-${n}.png`));
