@@ -266,7 +266,7 @@ export function SectionPricing() {
       <Container>
         <RevealGroup className="mb-14 flex flex-col items-start gap-6">
           <SectionIndex index="04" label="Cómo iniciar" />
-          <SectionTitle>iniciar con GPE</SectionTitle>
+          <SectionTitle>Cómo iniciar con GPE</SectionTitle>
           <SectionLede>
             Tres pasos para pasar de la duda a un plan de trabajo claro.
           </SectionLede>
