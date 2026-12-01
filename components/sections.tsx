@@ -265,10 +265,10 @@ export function SectionPricing() {
       <Drift className="left-[30%] top-[6%] h-[28rem] w-[28rem]" distance={110} />
       <Container>
         <RevealGroup className="mb-14 flex flex-col items-start gap-6">
-          <SectionIndex index="04" label="Contacto" />
-          <SectionTitle>Empecemos por entender su caso</SectionTitle>
+          <SectionIndex index="04" label="Cómo iniciar" />
+          <SectionTitle>iniciar con GPE</SectionTitle>
           <SectionLede>
-            Cuéntenos su situación y definimos juntos el alcance del servicio.
+            Tres pasos para pasar de la duda a un plan de trabajo claro.
           </SectionLede>
         </RevealGroup>
 
@@ -289,7 +289,7 @@ export function SectionPricing() {
                       para que nunca se monte sobre él en pantallas angostas. */}
                   {plan.featured && (
                     <span className="w-fit rounded-full bg-sky/20 px-3 py-1 font-sans text-[0.65rem] uppercase tracking-[0.16em]">
-                      Más completo
+                      Empiece aquí
                     </span>
                   )}
                   <h3 className="font-display text-2xl font-semibold uppercase leading-tight tracking-[-0.03em]">
